@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,3 +33,14 @@ jobs:
         with:
           name: ControlTCL-APK
           path: ControlTCL.apk
+
+      # Publica el APK suelto en "Releases" para bajarlo con un toque desde el celular
+      - name: Publicar APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete ultima-version --yes --cleanup-tag || true
+          gh release create ultima-version ControlTCL.apk \
+            --title "Control TCL (última versión)" \
+            --notes "Tocá ControlTCL.apk para bajarlo e instalarlo." \
+            --latest

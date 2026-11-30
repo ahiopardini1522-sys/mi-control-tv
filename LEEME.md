@@ -11,7 +11,7 @@ Control remoto para la tele TCL (Android TV / Google TV) desde el celular, por w
 - Play/pausa, adelantar, retroceder, anterior, siguiente, stop.
 - Botones rojo, verde, amarillo y azul, teclado numérico.
 - Teclado para escribir en los buscadores de la tele.
-- Accesos directos: YouTube, Netflix, Prime Video, Disney+, Max, Spotify.
+- Accesos directos: YouTube, Flow y Netflix.
 - Se reconecta sola a la última tele.
 
 ## Cómo sacar el APK (sin instalar nada en la compu)

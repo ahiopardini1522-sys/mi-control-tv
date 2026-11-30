@@ -2,7 +2,6 @@ package com.ahio.controltcl.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -393,12 +392,8 @@ private data class TvApp(val name: String, val color: Color, val link: String)
 
 private val apps = listOf(
     TvApp("YouTube", Color(0xFFCC1F1F), "https://www.youtube.com"),
-    TvApp("Netflix", Color(0xFF8E0E12), "https://www.netflix.com/title"),
-    TvApp("Prime Video", Color(0xFF146EB4), "https://app.primevideo.com"),
-    TvApp("Disney+", Color(0xFF113CCF), "https://www.disneyplus.com"),
-    TvApp("Max", Color(0xFF2B2BD9), "https://play.max.com"),
-    TvApp("Spotify", Color(0xFF1C9C4A), "spotify://"),
-    TvApp("Play Store", Color(0xFF3B4252), "market://details?id=com.google.android.youtube.tv")
+    TvApp("Flow", Color(0xFF00A5C8), "market://launch?id=ar.com.flow.androidtv"),
+    TvApp("Netflix", Color(0xFF8E0E12), "https://www.netflix.com/title")
 )
 
 @Composable
@@ -407,14 +402,14 @@ private fun AppsRow() {
         Text("Apps", color = TextMain, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(10.dp))
         Row(
-            Modifier.horizontalScroll(rememberScrollState()),
+            Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             apps.forEach { app ->
                 PadKey(
                     Modifier
-                        .height(56.dp)
-                        .width(120.dp),
+                        .weight(1f)
+                        .height(60.dp),
                     color = app.color,
                     shape = RoundedCornerShape(16.dp),
                     onPress = { Tv.openApp(app.link) }
